@@ -1,0 +1,3 @@
+# update when pkgs version is updated
+VERSION: "{{ .SOLARFLARE_ONLOAD_VERSION }}-{{ .BUILD_ARG_ABBREV_TAG }}"
+TIER: "contrib"

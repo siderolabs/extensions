@@ -80,6 +80,7 @@ spec:
     - realtek-firmware
     - revpi-firmware
     - rockchip-rknn
+    - solarflare-onload
     - spin
     - stargz-snapshotter
     - tailscale

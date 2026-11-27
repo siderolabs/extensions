@@ -1,0 +1,11 @@
+version: v1alpha1
+metadata:
+  name: solarflare-onload
+  version: "{{ .VERSION }}"
+  author: Jiri Tyr
+  description: |
+    [{{ .TIER }}] This system extension provides the AMD out-of-tree sfc driver and the Onload kernel modules
+    (sfc, sfc_char, sfc_resource and onload) for AMD Solarflare network adapters.
+  compatibility:
+    talos:
+      version: ">= v1.14.0"

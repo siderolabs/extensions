@@ -18,6 +18,7 @@ vars:
   HAILORT_VERSION: 4.24.0 # update this when updating PKGS version tag in Makefile
   HAILORT_V5_VERSION: 5.5.0 # update this when updating PKGS version tag in Makefile
   MELLANOX_MSFTFLINT_VERSION: 4.34.1-4 # update this when updating PKGS version tag in Makefile
+  SOLARFLARE_ONLOAD_VERSION: 9.2.1-70 # update this when updating PKGS version tag in Makefile
   XDMA_VERSION: a918c51 # update this when updating PKGS version tag in Makefile
   GDRCOPY_VERSION: v2.7 # update this when updating PKGS version tag in Makefile
 
