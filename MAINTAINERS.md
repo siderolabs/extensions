@@ -29,6 +29,7 @@ If the field is marked as `Needs Maintainer`, it means that the package is curre
 | dvb-pt3                                   | Ryuki Maruyama     | [5ym](https://github.com/5ym)                                                            |
 | dvb-usb-dvbsky                            | Rokoucha           | [rokoucha](https://github.com/rokoucha)                                                  |
 | ecr-credential-provider                   | Florian Ströger    | [Preisschild](https://github.com/Preisschild)                                            |
+| erofs                                     | Sidero Labs        | NA                                                                                       |
 | fuse3                                     | Sidero Labs        | NA                                                                                       |
 | gasket-driver                             | Sidero Labs        | NA                                                                                       |
 | gvisor                                    | Sidero Labs        | NA                                                                                       |

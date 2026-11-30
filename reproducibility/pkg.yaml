@@ -24,6 +24,8 @@ dependencies:
   # - stage: drbd
   # - stage: dvb-cx23885
   - stage: ecr-credential-provider
+  # erofs can be ignored from reproducibility test since it's kernel modules copied from pkgs
+  # - stage: erofs
   - stage: fuse3
   # gasket-driver can be ignored from reproducibility test since it's kernel modules copied from pkgs
   # - stage: gasket-driver

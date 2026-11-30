@@ -55,6 +55,13 @@ youki: 0.8.0
 xdma-driver: a918c51
 """
 
+    [notes.erofs]
+        title = "EROFS"
+        description = """\
+New `erofs` extension provides the kernel module for the [EROFS](https://erofs.docs.kernel.org/) (Enhanced Read-Only File System) filesystem.
+Only the kernel driver is shipped, userspace tools (`erofs-utils`) are not included.
+"""
+
     [notes.nvidia-new-feature]
         title = "NVIDIA New Feature Branch"
         description = """\

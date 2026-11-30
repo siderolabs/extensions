@@ -23,6 +23,7 @@ spec:
     - dvb-pt3
     - dvb-usb-dvbsky
     - ecr-credential-provider
+    - erofs
     - fuse3
     - gasket-driver
     - gpio-pinctrl
@@ -118,7 +119,7 @@ spec:
       - name: EXTENSIONS_IMAGE_REF
         defaultValue: $(REGISTRY_AND_USERNAME)/extensions:$(TAG)
       - name: PKGS
-        defaultValue: v1.15.0-alpha.0-90-g888015c
+        defaultValue: v1.15.0-alpha.0-94-g21ac37e
       - name: PKGS_PREFIX
         defaultValue: ghcr.io/siderolabs
       - name: TOOLS
