@@ -20,6 +20,7 @@ vars:
   MELLANOX_MSFTFLINT_VERSION: 4.34.1-4 # update this when updating PKGS version tag in Makefile
   XDMA_VERSION: a918c51 # update this when updating PKGS version tag in Makefile
   GDRCOPY_VERSION: v2.7 # update this when updating PKGS version tag in Makefile
+  NVDRIVER_VERSION: 0.1.0 # update this when updating PKGS version tag in Makefile
 
 
   # renovate: datasource=git-tags extractVersion=^libtiprc-(?<version>.*)$ depName=git://git.linux-nfs.org/projects/steved/libtirpc.git
