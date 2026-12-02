@@ -1,0 +1,11 @@
+version: v1alpha1
+metadata:
+  name: aws-neuron
+  version: "{{ .VERSION }}"
+  author: Amazon Web Services
+  description: |
+    [{{ .TIER }}] AWS Neuron driver (neuron) kernel module built against a specific Talos version.
+    Required for AWS Inferentia and Trainium accelerators (Inf2, Trn1, Trn2, Trn3 instances).
+  compatibility:
+    talos:
+      version: ">= v1.15.0"
