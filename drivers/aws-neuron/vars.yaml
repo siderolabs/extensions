@@ -1,0 +1,3 @@
+# update when pkgs version is updated
+VERSION: "{{ .AWS_NEURON_VERSION }}-{{ .BUILD_ARG_ABBREV_TAG }}"
+TIER: "extra"
