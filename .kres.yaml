@@ -70,6 +70,7 @@ spec:
     - nvidia-open-gpu-kernel-modules-lts
     - nvidia-open-gpu-kernel-modules-new-feature
     - nvidia-open-gpu-kernel-modules-production
+    - nvdriver
     - nvme-cli
     - px-fuse
     - soci-snapshotter

@@ -43,6 +43,7 @@ NVIDIA gdrdrv: 2.7
 NVIDIA LTS: 620.70.10
 NVIDIA Production: 595.112.13
 NVIDIA New Feature: 615.71.10
+nvdriver: 0.1.0
 Open-iSCSI: 2.1.13
 px-fuse: d87193e0eeaff563426c79de5dabdedfcbc98633
 qemu: 11.1.3

@@ -212,6 +212,7 @@ tiers based on support level:
 | [nvidia-open-gpu-kernel-modules-lts](nvidia-gpu/nvidia-modules/lts) | :green_square: core | [ghcr.io/siderolabs/nvidia-open-gpu-kernel-modules-lts](https://github.com/siderolabs/extensions/pkgs/container/nvidia-open-gpu-kernel-modules-lts) | `620.70.10-VERSION` |  This system extension provides nvidia open source driver kernel modules built against a specific Talos version. |
 | [nvidia-open-gpu-kernel-modules-new-feature](nvidia-gpu/nvidia-modules/new-feature) | :green_square: core | [ghcr.io/siderolabs/nvidia-open-gpu-kernel-modules-new-feature](https://github.com/siderolabs/extensions/pkgs/container/nvidia-open-gpu-kernel-modules-new-feature) | `615.71.10-VERSION` |  This system extension provides nvidia open source driver kernel modules built against a specific Talos version. |
 | [nvidia-open-gpu-kernel-modules-production](nvidia-gpu/nvidia-modules/production) | :green_square: core | [ghcr.io/siderolabs/nvidia-open-gpu-kernel-modules-production](https://github.com/siderolabs/extensions/pkgs/container/nvidia-open-gpu-kernel-modules-production) | `595.112.13-VERSION` |  This system extension provides nvidia open source driver kernel modules built against a specific Talos version. |
+| [nvdriver](nvidia-gpu/nvdriver) | :yellow_square: extra | [ghcr.io/siderolabs/nvdriver](https://github.com/siderolabs/extensions/pkgs/container/nvdriver) | `0.1.0-VERSION` |  This system extension provides the QuixiAI nvdriver (nvidia_rs.ko) Rust kernel driver for NVIDIA GPUs built against a specific Talos version. |
 
 ### Tools
 
