@@ -4,6 +4,7 @@ spec:
   targets:
     - acr-credential-provider
     - amazon-ena
+    - aws-neuron
     - amd-npu
     - amdgpu
     - amd-ucode
