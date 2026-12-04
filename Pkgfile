@@ -7,9 +7,9 @@ vars:
   LINUX_FIRMWARE_VERSION: "20261124" # update this when updating PKGS version tag in Makefile
   DRBD_DRIVER_VERSION: 9.3.5 # update this when updating PKGS version tag in Makefile
   PX_FUSE_DRIVER_VERSION: d87193e0eeaff563426c79de5dabdedfcbc98633 # update this when updating PKGS version tag in Makefile
-  ZFS_DRIVER_VERSION: 2.4.4 # update this when updating PKGS version tag in Makefile
-  ZFS_TOOLS_SHA256: 2a3c70d55a37cc71618a95a60e81ad66530201eb118d37741dc92efcf848c8b1
-  ZFS_TOOLS_SHA512: 8be81dedc0c0ec38728248151a33b8cbc78b042bc27a913279009bd735faa6149ad5b4a2db5811d25f4a03820dd398e14f59a4aec07f6bd4bc39405190c4e4ad
+  ZFS_DRIVER_VERSION: 2.4.5 # update this when updating PKGS version tag in Makefile
+  ZFS_TOOLS_SHA256: d67b9492c4457e0825fe9265e5a5fd4d7563b0d0a75ca91e5bcf9674f1d3dfec
+  ZFS_TOOLS_SHA512: d21eb5e33d9cdba18a2d26d4e0ee885faa95ac2f55a6d550ee9ca9050a64ef841e1e6c2b0cdd42beccb629e4fb2dfbdfe4322261741c8837a2e77cde2569ad1b
   UTIL_LINUX_VERSION: 2.42.4 # update this when updating TOOLS in Makefile
   UTIL_LINUX_SHA256: fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec
   UTIL_LINUX_SHA512: 3aea9ebd835b353e0c73356f0e4543ba4c3ad448e4f50a386c35cfaac81cbf45425b1a6c7552ed5673580acf2b58f8af2792f5b3019ffe478edd77c7ebf444dc

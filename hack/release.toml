@@ -53,6 +53,7 @@ tailscale: 1.106.3
 tenstorrent: 2.12.0
 youki: 0.8.0
 xdma-driver: a918c51
+zfs: 2.4.5
 """
 
     [notes.erofs]
