@@ -45,7 +45,10 @@ steps:
     install:
       - |
         cd build
-        make install DESTDIR=/rootfs -j $(nproc) 'libsupport-inhibit-o=.o .os .oS'
+        # install serially: with -j, glibc runs subdir_lib and subdir_install for the same
+        # subdirectory concurrently, and if anything needs rebuilding (e.g. math/) both
+        # sub-makes compile the same objects and clobber each other's .d/.T temp files
+        make install DESTDIR=/rootfs 'libsupport-inhibit-o=.o .os .oS'
 
         TRIPLE="${ARCH}-linux-gnu"
         cp -R /linux-headers/* "/rootfs/usr/include/${TRIPLE}/"
