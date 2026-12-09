@@ -1,3 +1,59 @@
+## [Talos System Extensions 1.14.8](https://github.com/siderolabs/extensions/releases/tag/v1.14.8) (2026-12-09)
+
+Welcome to the v1.14.8 release of Talos System Extensions!
+
+See [Talos Linux documentation](https://docs.siderolabs.com/talos/v1.14/build-and-extend-talos/custom-images-and-development/system-extensions) for information on using system extensions.
+
+Please try out the release binaries and report any issues at
+https://github.com/siderolabs/extensions/issues.
+
+### Component Updates
+
+Linux firmware: 20261124
+Tailscale: 1.106.3
+ctr: 2.3.8
+
+
+### Contributors
+
+* Andrey Smirnov
+* Ben
+* Jordan DESNOËS
+
+### Changes
+<details><summary>1 commit</summary>
+<p>
+
+* [`0673169`](https://github.com/siderolabs/extensions/commit/0673169bf752a11813fcda57b3cb0204140f17ca) feat: update for Talos 1.14.8
+</p>
+</details>
+
+### Changes from siderolabs/pkgs
+<details><summary>4 commits</summary>
+<p>
+
+* [`192ef25`](https://github.com/siderolabs/pkgs/commit/192ef2589327f90619c521e8e6683786c444a1eb) feat: bump dependencies
+* [`126c132`](https://github.com/siderolabs/pkgs/commit/126c132a28f63df401750b6a8fdc3031597db651) feat: enable acpi ffh address space handler on arm64
+* [`ed4d5c3`](https://github.com/siderolabs/pkgs/commit/ed4d5c3462579840f445136567ffdd520d0bcbea) feat: update Linux firmware to 20261124
+* [`5a84a35`](https://github.com/siderolabs/pkgs/commit/5a84a35fee5f6feca4084380d212dc0309f6c793) feat: update Linux to 6.18.66
+</p>
+</details>
+
+### Changes from siderolabs/tools
+<details><summary>1 commit</summary>
+<p>
+
+* [`8e313ce`](https://github.com/siderolabs/tools/commit/8e313ce8b8d9da70369b7e290d09d5ab8562e4b6) feat: update for security issues
+</p>
+</details>
+
+### Dependency Changes
+
+* **github.com/siderolabs/pkgs**   v1.14.0-66-ga1a4897 -> v1.14.0-70-g192ef25
+* **github.com/siderolabs/tools**  v1.14.0-12-g5959f76 -> v1.14.0-13-g8e313ce
+
+Previous release can be found at [v1.14.7](https://github.com/siderolabs/extensions/releases/tag/v1.14.7)
+
 ## [Talos System Extensions 1.14.7](https://github.com/siderolabs/extensions/releases/tag/v1.14.7) (2026-11-24)
 
 Welcome to the v1.14.7 release of Talos System Extensions!
