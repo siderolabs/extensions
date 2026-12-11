@@ -1,5 +1,2 @@
-modules.order
-modules.builtin
-modules.builtin.modinfo
 kernel/drivers/pinctrl/intel/pinctrl-intel.ko
 kernel/drivers/pinctrl/intel/pinctrl-broxton.ko

@@ -1,6 +1,3 @@
-modules.order
-modules.builtin
-modules.builtin.modinfo
 
 # Core modules
 kernel/sound/soundcore.ko

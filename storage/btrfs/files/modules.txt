@@ -1,5 +1,2 @@
-modules.order
-modules.builtin
-modules.builtin.modinfo
 kernel/lib/crypto/libblake2b.ko
 kernel/fs/btrfs/btrfs.ko
