@@ -11,7 +11,7 @@ steps:
       - |
         export KERNELRELEASE=$(find /usr/lib/modules -type d -name "*-talos" -exec basename {} \+)
 
-        mkdir -p /rootfs
+        mkdir -p /rootfs/usr/lib/modules/${KERNELRELEASE}
 
         xargs -a /pkg/files/modules-{{ .ARCH }}.txt -I {} install -D /usr/lib/modules/${KERNELRELEASE}/{} /rootfs/usr/lib/modules/${KERNELRELEASE}/{}
         depmod -b /rootfs/usr ${KERNELRELEASE}

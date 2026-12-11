@@ -1,3 +1,0 @@
-modules.order
-modules.builtin
-modules.builtin.modinfo

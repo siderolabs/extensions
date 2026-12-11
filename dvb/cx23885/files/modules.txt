@@ -1,6 +1,3 @@
-modules.order
-modules.builtin
-modules.builtin.modinfo
 kernel/drivers/i2c/i2c-mux.ko
 kernel/drivers/media/i2c/cs3308.ko
 kernel/drivers/media/i2c/cx25840/cx25840.ko
