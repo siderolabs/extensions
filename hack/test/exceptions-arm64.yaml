@@ -559,7 +559,6 @@
     - registry.dev.siderolabs.io/siderolabs/nvidia-fabricmanager-new-feature
   files:
     - rootfs/usr/local/etc/containers/nvidia-fabricmanager.yaml
-    - rootfs/usr/local/lib/containers/nvidia-fabricmanager/opt/nvidia/nvlsm/lib/libgcc_s.so.1
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/opt/nvidia/nvlsm/lib/libgrpc_mgr.so
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/opt/nvidia/nvlsm/sbin/nvlsm
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/bin/nv-fabricmanager
@@ -567,6 +566,8 @@
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/bin/nvswitch-audit
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/lib/libnvfm.so
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/lib/libnvfm.so.1
+    - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/local/lib/libgcc_s.so.1
+    - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/local/lib/libstdc++.so.6
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/share/nvidia/nvlsm/device_configuration.conf
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/share/nvidia/nvlsm/grpc_mgr.conf
     - rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/share/nvidia/nvlsm/nvlsm.conf

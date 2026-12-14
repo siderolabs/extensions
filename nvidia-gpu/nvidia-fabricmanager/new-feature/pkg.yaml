@@ -83,6 +83,10 @@ steps:
           echo -e '\nDATABASE_PATH=/var/run\n' >>/rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/share/nvidia/nvswitch/fabricmanager.cfg
         fi
 
+        # glibc is built with /usr/local prefix, so its loader only searches /usr/local/lib,
+        # while fabric manager libraries (libnvfm, libnvidia-fmdrv) are installed to /usr/lib
+        echo /usr/lib >> /rootfs/usr/local/lib/containers/nvidia-fabricmanager/etc/ld.so.conf
+
         # run ldconfig to update the cache
         /rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/local/sbin/ldconfig -r /rootfs/usr/local/lib/containers/nvidia-fabricmanager
       - |
