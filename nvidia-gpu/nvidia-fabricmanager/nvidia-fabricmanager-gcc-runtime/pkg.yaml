@@ -2,14 +2,14 @@ name: nvidia-fabricmanager-gcc-runtime
 variant: scratch
 dependencies:
   - stage: base
-  - stage: glibc-libgcc
-    from: /rootfs/usr/lib/libgcc_s.so.1
-    to: /rootfs/usr/local/lib/containers/nvidia-fabricmanager/opt/nvidia/nvlsm/lib/libgcc_s.so.1
+  # glibc-linked libgcc_s.so.1 and libstdc++.so.6, installed next to glibc so that the
+  # dynamic loader finds them for every binary (nvlsm unwinder, fabric manager C++ libraries)
+  - stage: glibc-gcc-libs
+    from: /rootfs/usr/lib/
+    to: /rootfs/usr/local/lib/containers/nvidia-fabricmanager/usr/local/lib/
 steps:
   - install:
       - |
-        mkdir -p /rootfs/usr/local/lib/containers/nvidia-fabricmanager/opt/nvidia/nvlsm/lib
-
         # {{ if eq .ARCH "aarch64" }} This in fact is YAML comment, but Go templating instruction is evaluated by bldr
         ln -s usr/lib /rootfs/usr/local/lib/containers/nvidia-fabricmanager/lib
         # {{ else }} This in fact is YAML comment, but Go templating instruction is evaluated by bldr

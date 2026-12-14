@@ -1,4 +1,4 @@
-name: glibc-libgcc
+name: glibc-gcc-libs
 variant: scratch
 shell: /bin/bash
 dependencies:
@@ -51,6 +51,7 @@ steps:
           --disable-nls \
           --disable-libsanitizer \
           --disable-libssp \
+          --disable-libstdcxx-pch \
           --without-isl \
           --without-zstd
     build:
@@ -62,20 +63,29 @@ steps:
         cd build
 
         make -j "$(nproc)" all-target-libgcc
+      - |
+        cd build
+
+        make -j "$(nproc)" all-target-libstdc++-v3
     install:
       - |
         cd build
-        make DESTDIR=/install install-target-libgcc
+        make DESTDIR=/install install-target-libgcc install-target-libstdc++-v3
 
-        libgcc="$(find /install -name libgcc_s.so.1 -print -quit)"
+        for lib in libgcc_s.so.1 libstdc++.so.6; do
+          path="$(find /install -name "${lib}" -print -quit)"
 
-        install -Dm0755 "$(readlink -f "${libgcc}")" /rootfs/usr/lib/libgcc_s.so.1
+          install -Dm0755 "$(readlink -f "${path}")" "/rootfs/usr/lib/${lib}"
+          strip --strip-unneeded "/rootfs/usr/lib/${lib}"
+        done
     test:
       - |
-        readelf -d /rootfs/usr/lib/libgcc_s.so.1 > dynamic-section
+        for lib in libgcc_s.so.1 libstdc++.so.6; do
+          readelf -d "/rootfs/usr/lib/${lib}" > dynamic-section
 
-        ! grep -F 'libc.musl' dynamic-section
-        grep -F 'Shared library: [libc.so.6]' dynamic-section
+          ! grep -F 'libc.musl' dynamic-section
+          grep -F 'Shared library: [libc.so.6]' dynamic-section
+        done
 finalize:
   - from: /rootfs
     to: /rootfs
