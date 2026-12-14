@@ -3,6 +3,21 @@ variant: scratch
 shell: /bin/bash
 dependencies:
   - stage: base
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/fhs:{{ .BUILD_ARG_PKGS }}"
+    from: /
+    to: /rootfs/usr/local/lib/containers/netbird
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/musl:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/netbird/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libmnl:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/netbird/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libnftnl:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/netbird/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/iptables:{{ .BUILD_ARG_PKGS }}"
+    from: /
+    to: /rootfs/usr/local/lib/containers/netbird
 steps:
   - env:
       GOPATH: /tmp/go
@@ -49,6 +64,28 @@ steps:
       licenses:
         - BSD-3-Clause
     test:
+      - |
+        # Check the iptables tooling in the service rootfs without running iptables itself:
+        # iptables-nft opens a netfilter netlink socket even for --version, which fails under
+        # qemu-user emulation and in sandboxed builders.
+        set -euo pipefail
+        root=/rootfs/usr/local/lib/containers/netbird
+        for tool in iptables ip6tables; do
+          test "$(readlink "${root}/usr/bin/${tool}")" = xtables-nft-multi
+        done
+        # Extensions NetBird's iptables firewall uses (iptables-nft loads them at runtime).
+        for ext in libxt_standard libxt_conntrack libxt_set libxt_mark libxt_MARK libxt_CONNMARK \
+                   libxt_multiport libxt_addrtype libxt_tcp libxt_udp libxt_DNAT libxt_MASQUERADE \
+                   libxt_TCPMSS libipt_icmp libip6t_icmp6; do
+          test -f "${root}/usr/lib/xtables/${ext}.so"
+        done
+        # The musl loader exits non-zero in --list mode if any shared library is missing.
+        loaders=("${root}"/usr/lib/ld-musl-*.so.1)
+        test -e "${loaders[0]}"
+        loader="/usr/lib/${loaders[0]##*/}"
+        for bin in /usr/bin/xtables-nft-multi /usr/lib/xtables/libxt_conntrack.so /usr/lib/xtables/libxt_set.so; do
+          chroot "${root}" "${loader}" --list "${bin}"
+        done
       - |
         mkdir -p /extensions-validator-rootfs
         cp -r /rootfs/ /extensions-validator-rootfs/rootfs
