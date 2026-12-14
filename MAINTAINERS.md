@@ -47,10 +47,10 @@ If the field is marked as `Needs Maintainer`, it means that the package is curre
 | mdadm                                     | Serge Logvinov     | [sergelogvinov](https://github.com/sergelogvinov)                                        |
 | mei                                       | Nick Meyer         | [e3b0c442](https://github.com/e3b0c442)                                                  |
 | metal-agent                               | Sidero Labs        | NA                                                                                       |
-| multipath-tools                           | INS                | [Untersander](https://github.com/Untersander), [SimLi1333](https://github.com/SimLi1333) |
+| multipath-tools                           | Sidero Labs        | NA                                                                                       |
 | nebula                                    | s e                | [iamwacko](https://github.com/iamwacko)                                                  |
 | netbird                                   | Łukasz Szczepański | [l-szczepanski-speednet](https://github.com/l-szczepanski-speednet)                      |
-| nfs-utils                                 | Clément Nussbaumer | [clementnuss](https://github.com/clementnuss)                                            |
+| nfs-utils                                 | Sidero Labs        | NA                                                                                       |
 | nut-client                                | Sidero Labs        | NA                                                                                       |
 | nvidia-container-toolkit-lts              | Sidero Labs        | NA                                                                                       |
 | nivida-container-toolkit-production       | Sidero Labs        | NA                                                                                       |
