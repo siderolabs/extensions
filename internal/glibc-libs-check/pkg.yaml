@@ -1,0 +1,12 @@
+name: glibc-libs-check
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+steps:
+  - install:
+      - |
+        install -D -m 0755 /pkg/check-glibc-libs.sh /glibc-libs-check/usr/local/bin/check-glibc-libs
+finalize:
+  - from: /glibc-libs-check
+    to: /

@@ -8,6 +8,7 @@ dependencies:
     to: /rootfs/usr/local/lib/containers/nvidia-fabricmanager/
   - stage: nvidia-fabricmanager-gcc-runtime
   - stage: nvidia-fabricmanager-wrapper
+  - stage: glibc-libs-check
 steps:
   - sources:
     # {{ if eq .ARCH "aarch64" }} This in fact is YAML comment, but Go templating instruction is evaluated by bldr
@@ -101,6 +102,13 @@ steps:
         cp -r /rootfs/ /extensions-validator-rootfs/rootfs
         cp /pkg/manifest.yaml /extensions-validator-rootfs/manifest.yaml
         /extensions-validator validate --rootfs=/extensions-validator-rootfs --pkg-name="${PKG_NAME}"
+      # verify that all binaries and libraries in the container resolve their shared library dependencies
+      - |
+        /usr/local/bin/check-glibc-libs /rootfs/usr/local/lib/containers/nvidia-fabricmanager
+      # smoke test: run the binaries, which needs no NVIDIA hardware
+      - |
+        chroot /rootfs/usr/local/lib/containers/nvidia-fabricmanager /usr/bin/nv-fabricmanager --version
+        chroot /rootfs/usr/local/lib/containers/nvidia-fabricmanager /opt/nvidia/nvlsm/sbin/nvlsm --version
 finalize:
   - from: /rootfs
     to: /rootfs
