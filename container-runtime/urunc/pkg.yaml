@@ -5,21 +5,69 @@ dependencies:
   - stage: base
 steps:
   - sources:
-      - url: https://github.com/urunc-dev/urunc/archive/refs/tags/v{{ .URUNC_UPSTREAM_VERSION }}.tar.gz
+      - url: https://github.com/urunc-dev/urunc/archive/refs/tags/v{{ .URUNC_VERSION }}.tar.gz
         destination: urunc-source.tar.gz
         sha256: {{ .URUNC_SOURCE_SHA256 }}
         sha512: {{ .URUNC_SOURCE_SHA512 }}
-      # {{ if eq .ARCH "aarch64" }} This in fact is YAML comment, but Go templating instruction is evaluated by bldr
-      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/release-arm64-{{ .URUNC_MONITORS_VERSION }}.tar.gz
-        destination: urunc-monitors.tar.gz
-        sha256: {{ .URUNC_MONITORS_ARM64_SHA256 }}
-        sha512: {{ .URUNC_MONITORS_ARM64_SHA512 }}
-      # {{ else }} This in fact is YAML comment, but Go templating instruction is evaluated by bldr
-      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/release-amd64-{{ .URUNC_MONITORS_VERSION }}.tar.gz
-        destination: urunc-monitors.tar.gz
-        sha256: {{ .URUNC_MONITORS_AMD64_SHA256 }}
-        sha512: {{ .URUNC_MONITORS_AMD64_SHA512 }}
-    # {{ end }} This in fact is YAML comment, but Go templating instruction is evaluated by bldr
+      # {{ if eq .ARCH "aarch64" }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/firecracker-arm64
+        destination: firecracker
+        sha256: {{ .URUNC_FIRECRACKER_ARM64_SHA256 }}
+        sha512: {{ .URUNC_FIRECRACKER_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/cloud-hypervisor-arm64
+        destination: cloud-hypervisor
+        sha256: {{ .URUNC_CLOUD_HYPERVISOR_ARM64_SHA256 }}
+        sha512: {{ .URUNC_CLOUD_HYPERVISOR_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/hluk-arm64
+        destination: hluk
+        sha256: {{ .URUNC_HLUK_ARM64_SHA256 }}
+        sha512: {{ .URUNC_HLUK_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-hvt-arm64
+        destination: solo5-hvt
+        sha256: {{ .URUNC_SOLO5_HVT_ARM64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_HVT_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-spt-arm64
+        destination: solo5-spt
+        sha256: {{ .URUNC_SOLO5_SPT_ARM64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_SPT_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/virtiofsd-arm64
+        destination: virtiofsd
+        sha256: {{ .URUNC_VIRTIOFSD_ARM64_SHA256 }}
+        sha512: {{ .URUNC_VIRTIOFSD_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/qemu-arm64.tar.gz
+        destination: qemu.tar.gz
+        sha256: {{ .URUNC_QEMU_ARM64_SHA256 }}
+        sha512: {{ .URUNC_QEMU_ARM64_SHA512 }}
+      # {{ else }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/firecracker-amd64
+        destination: firecracker
+        sha256: {{ .URUNC_FIRECRACKER_AMD64_SHA256 }}
+        sha512: {{ .URUNC_FIRECRACKER_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/cloud-hypervisor-amd64
+        destination: cloud-hypervisor
+        sha256: {{ .URUNC_CLOUD_HYPERVISOR_AMD64_SHA256 }}
+        sha512: {{ .URUNC_CLOUD_HYPERVISOR_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/hluk-amd64
+        destination: hluk
+        sha256: {{ .URUNC_HLUK_AMD64_SHA256 }}
+        sha512: {{ .URUNC_HLUK_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-hvt-amd64
+        destination: solo5-hvt
+        sha256: {{ .URUNC_SOLO5_HVT_AMD64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_HVT_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-spt-amd64
+        destination: solo5-spt
+        sha256: {{ .URUNC_SOLO5_SPT_AMD64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_SPT_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/virtiofsd-amd64
+        destination: virtiofsd
+        sha256: {{ .URUNC_VIRTIOFSD_AMD64_SHA256 }}
+        sha512: {{ .URUNC_VIRTIOFSD_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/qemu-amd64.tar.gz
+        destination: qemu.tar.gz
+        sha256: {{ .URUNC_QEMU_AMD64_SHA256 }}
+        sha512: {{ .URUNC_QEMU_AMD64_SHA512 }}
+    # {{ end }}
     env:
       GOPATH: /tmp/go
     cachePaths:
@@ -30,7 +78,6 @@ steps:
       - |
         mkdir -p ${GOPATH}/src/github.com/urunc-dev/urunc
         tar -xzf urunc-source.tar.gz --strip-components=1 -C ${GOPATH}/src/github.com/urunc-dev/urunc
-        patch -d ${GOPATH}/src/github.com/urunc-dev/urunc -p1 < /pkg/patches/0001-use-oci-resolver-for-unikraft.patch
       - |
         cd ${GOPATH}/src/github.com/urunc-dev/urunc
         make prepare VERSION="{{ .URUNC_VERSION }}"
@@ -51,21 +98,18 @@ steps:
         chmod +x /rootfs/usr/local/bin/urunc /rootfs/usr/local/bin/containerd-shim-urunc-v2
 
       - |
-        mkdir -p /tmp/urunc-monitors /rootfs/usr/local/bin /rootfs/usr/local/share
-        tar -xzf urunc-monitors.tar.gz -C /tmp/urunc-monitors
+        mkdir -p /tmp/urunc-qemu /rootfs/usr/local/bin /rootfs/usr/local/share
+        tar -xzf qemu.tar.gz -C /tmp/urunc-qemu
 
-        cp -av /tmp/urunc-monitors/urunc/bin/firecracker /rootfs/usr/local/bin/firecracker
-        cp -av /tmp/urunc-monitors/urunc/bin/cloud-hypervisor /rootfs/usr/local/bin/cloud-hypervisor
-        cp -av /tmp/urunc-monitors/urunc/bin/solo5-hvt /rootfs/usr/local/bin/solo5-hvt
-        cp -av /tmp/urunc-monitors/urunc/bin/solo5-spt /rootfs/usr/local/bin/solo5-spt
-        cp -av /tmp/urunc-monitors/urunc/bin/virtiofsd /rootfs/usr/local/bin/virtiofsd
-        cp -av /tmp/urunc-monitors/urunc/share/qemu/qemu /rootfs/usr/local/share/qemu
+        cp -av firecracker cloud-hypervisor hluk solo5-hvt solo5-spt virtiofsd /rootfs/usr/local/bin/
+        cp -av /tmp/urunc-qemu/urunc/share/qemu/qemu /rootfs/usr/local/share/qemu
 
-        qemu_binary="$(basename /tmp/urunc-monitors/urunc/bin/qemu-system-*)"
-        cp -av "/tmp/urunc-monitors/urunc/bin/${qemu_binary}" "/rootfs/usr/local/bin/${qemu_binary}"
+        qemu_binary="$(basename /tmp/urunc-qemu/urunc/bin/qemu-system-*)"
+        cp -av "/tmp/urunc-qemu/urunc/bin/${qemu_binary}" "/rootfs/usr/local/bin/${qemu_binary}"
 
         chmod +x /rootfs/usr/local/bin/firecracker \
           /rootfs/usr/local/bin/cloud-hypervisor \
+          /rootfs/usr/local/bin/hluk \
           /rootfs/usr/local/bin/solo5-hvt \
           /rootfs/usr/local/bin/solo5-spt \
           /rootfs/usr/local/bin/qemu-system-* \

@@ -6,7 +6,7 @@ See [Installing Extensions](https://github.com/siderolabs/extensions#installing-
 
 ## Usage
 
-This extension installs `urunc`, `containerd-shim-urunc-v2`, the monitor binaries, and a containerd runtime handler named `urunc`.
+This extension installs `urunc`, `containerd-shim-urunc-v2`, the monitor binaries (including `hluk` for Hyperlight-Unikraft), and a containerd runtime handler named `urunc`.
 
 Apply the following manifest to add the runtime class:
 
@@ -32,6 +32,9 @@ contents: |
   level = "info"
   syslog = false
 
+  [monitors.qemu]
+  data_files = ["/usr/local/share/qemu"]
+
   [extra_binaries.virtiofsd]
   path = "/usr/local/bin/virtiofsd"
   options = "--cache always --sandbox none"
@@ -40,9 +43,5 @@ contents: |
 The `name` is relative to `/etc`, so the document writes the file to urunc's default configuration path without an environment override.
 
 The extension installs monitor binaries under `/usr/local/bin`; set their paths in the TOML when overriding monitor configuration.
-A complete example is available in the upstream [`config.toml`](https://github.com/urunc-dev/urunc/blob/v0.8.0/deployment/urunc-deploy/config.toml).
-
-## Downstream patch
-
-The extension applies one patch to urunc v0.8.0. It reads the nameserver from the container's OCI-mounted `/etc/resolv.conf` and passes it to Unikraft.
-This allows Kubernetes service DNS to work inside the guest instead of always using the hard-coded `8.8.8.8` fallback.
+QEMU firmware must be listed explicitly in `data_files`.
+A complete example is available in the upstream [`config.toml`](https://github.com/urunc-dev/urunc/blob/v0.8.2/deployment/urunc-deploy/config.toml).
