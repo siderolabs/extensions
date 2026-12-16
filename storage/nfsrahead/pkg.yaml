@@ -11,7 +11,7 @@ dependencies:
     from: /rootfs
 steps:
   - sources:
-      - url: https://mirrors.edge.kernel.org/pub/linux/utils/nfs-utils/{{ .VERSION }}/nfs-utils-{{ .VERSION }}.tar.xz
+      - url: https://cdn.kernel.org/pub/linux/utils/nfs-utils/{{ .VERSION }}/nfs-utils-{{ .VERSION }}.tar.xz
         destination: nfs-utils.tar.xz
         sha256: {{ .NFS_UTILS_SHA256 }}
         sha512: {{ .NFS_UTILS_SHA512 }}

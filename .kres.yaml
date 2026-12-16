@@ -101,11 +101,11 @@ spec:
             - name: EXTENSIONS_IMAGE_REF
               defaultValue: $(REGISTRY_AND_USERNAME)/extensions:$(TAG)
             - name: PKGS
-              defaultValue: v1.13.0-83-g6558de8
+              defaultValue: v1.13.0-87-g8f48b78
             - name: PKGS_PREFIX
               defaultValue: ghcr.io/siderolabs
             - name: TOOLS
-              defaultValue: v1.13.0-17-g23de717
+              defaultValue: v1.13.0-19-gb51059e
             - name: TOOLS_PREFIX
               defaultValue: ghcr.io/siderolabs
             - name: GO_TOOLS_RELEASE
