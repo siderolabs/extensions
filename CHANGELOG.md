@@ -1,3 +1,57 @@
+## [Talos System Extensions 1.13.14](https://github.com/siderolabs/extensions/releases/tag/v1.13.14) (2026-12-17)
+
+Welcome to the v1.13.14 release of Talos System Extensions!
+
+See [Talos Linux documentation](https://docs.siderolabs.com/talos/v1.13/build-and-extend-talos/custom-images-and-development/system-extensions) for information on using system extensions.
+
+Please try out the release binaries and report any issues at
+https://github.com/siderolabs/extensions/issues.
+
+### Component Updates
+
+Linux firmware: 20261124
+
+
+### Contributors
+
+* Andrey Smirnov
+* Jordan DESNOËS
+
+### Changes
+<details><summary>1 commit</summary>
+<p>
+
+* [`160a25b`](https://github.com/siderolabs/extensions/commit/160a25bb68b25d11cf191b668ac7680c2189fe1e) feat: prepare for Talos 1.13.14
+</p>
+</details>
+
+### Changes from siderolabs/pkgs
+<details><summary>4 commits</summary>
+<p>
+
+* [`8f48b78`](https://github.com/siderolabs/pkgs/commit/8f48b78d78bf49475565c619bac3fc595fc21d10) feat: update dependencies
+* [`5673aae`](https://github.com/siderolabs/pkgs/commit/5673aae8f8b665d33196aa45187a768cecb44c93) feat: update Linux to 6.18.66
+* [`8acd579`](https://github.com/siderolabs/pkgs/commit/8acd579160e2dbd2ebff5231a68a084e1ea16445) feat: update Linux firmware to 20261124
+* [`f9ab006`](https://github.com/siderolabs/pkgs/commit/f9ab0063a5bc0ff457455564ee29d71c3736660d) chore: rekres and bring new tools
+</p>
+</details>
+
+### Changes from siderolabs/tools
+<details><summary>2 commits</summary>
+<p>
+
+* [`b51059e`](https://github.com/siderolabs/tools/commit/b51059e574ea26513aafaabc1c8e4f8590ee3096) feat: update some dependendcies vs. release-1.14
+* [`244aa4f`](https://github.com/siderolabs/tools/commit/244aa4f9b308129d1fa0d2d417206b9cd6f624a3) chore: rekres and sync toolchain
+</p>
+</details>
+
+### Dependency Changes
+
+* **github.com/siderolabs/pkgs**   v1.13.0-83-g6558de8 -> v1.13.0-87-g8f48b78
+* **github.com/siderolabs/tools**  v1.13.0-17-g23de717 -> v1.13.0-19-gb51059e
+
+Previous release can be found at [v1.13.13](https://github.com/siderolabs/extensions/releases/tag/v1.13.13)
+
 ## [Talos System Extensions 1.13.13](https://github.com/siderolabs/extensions/releases/tag/v1.13.13) (2026-11-26)
 
 Welcome to the v1.13.13 release of Talos System Extensions!
