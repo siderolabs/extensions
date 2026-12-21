@@ -1,3 +1,45 @@
+## [Talos System Extensions 1.14.9](https://github.com/siderolabs/extensions/releases/tag/v1.14.9) (2026-12-21)
+
+Welcome to the v1.14.9 release of Talos System Extensions!
+
+See [Talos Linux documentation](https://docs.siderolabs.com/talos/v1.14/build-and-extend-talos/custom-images-and-development/system-extensions) for information on using system extensions.
+
+Please try out the release binaries and report any issues at
+https://github.com/siderolabs/extensions/issues.
+
+### Component Updates
+
+
+
+### Contributors
+
+* Andrey Smirnov
+
+### Changes
+<details><summary>1 commit</summary>
+<p>
+
+* [`1664985`](https://github.com/siderolabs/extensions/commit/16649859d776d418036714bc32da949181e911ee) chore: sync pkgs
+</p>
+</details>
+
+### Changes from siderolabs/pkgs
+<details><summary>4 commits</summary>
+<p>
+
+* [`0d77e64`](https://github.com/siderolabs/pkgs/commit/0d77e6485fe37c621b9e4e227678239f5968bcdd) feat: update Linux to 6.18.70
+* [`a360efd`](https://github.com/siderolabs/pkgs/commit/a360efde6df48eac29312b7090ebae417cd6bcc5) feat: update Linux to 6.18.69
+* [`4ea4ce9`](https://github.com/siderolabs/pkgs/commit/4ea4ce9b69607a7dcc154270193b7429db84f757) feat: update Linux to 6.18.68
+* [`96130a9`](https://github.com/siderolabs/pkgs/commit/96130a915848159c5709323483bf6dd8736e2848) feat: update runc to 1.5.4
+</p>
+</details>
+
+### Dependency Changes
+
+* **github.com/siderolabs/pkgs**  v1.14.0-70-g192ef25 -> v1.14.0-74-g0d77e64
+
+Previous release can be found at [v1.14.8](https://github.com/siderolabs/extensions/releases/tag/v1.14.8)
+
 ## [Talos System Extensions 1.14.8](https://github.com/siderolabs/extensions/releases/tag/v1.14.8) (2026-12-09)
 
 Welcome to the v1.14.8 release of Talos System Extensions!
