@@ -1,4 +1,4 @@
-# syntax = ghcr.io/siderolabs/bldr:v0.6.5
+# syntax = ghcr.io/siderolabs/bldr:v0.6.6
 
 format: v1alpha2
 
