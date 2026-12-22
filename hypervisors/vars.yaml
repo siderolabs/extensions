@@ -1,7 +1,7 @@
 # renovate: datasource=git-tags depName=https://gitlab.gnome.org/GNOME/glib.git
-GLIB_VERSION: 2.91.0
-GLIB_SHA256: f1bd54b70a58aabd408adf9bb48c5e9e2dfa7894c4c5be26ba508f088a704dcf
-GLIB_SHA512: 349e949f33bf28ba15e70e895e7902f960c17c096495fc046c4a4623e188a52ef5a5aa13d1c2f35d301624aa46327cb2693280b4d628f0546e83c2d9d1f8393b
+GLIB_VERSION: 2.91.1
+GLIB_SHA256: 11f83dbfc3cad8844e0c00dff2fb011b98209a1289df337eae1b5e0afd68d145
+GLIB_SHA512: 8e58a5e0e27206ae4ca0e80a1fc4ea9e10a2b91e2fa198a321d8f99dc9030749f8617a6c37d0a6591160e1af391eff0015d7b40dc3e4cd39319fed3a30a6d25a
 # renovate: datasource=github-releases extractVersion=^pixman-(?<version>.*)$ depName=pixman-0/pixman
 PIXMAN_VERSION: "0.46.4"
 PIXMAN_SHA256: d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c

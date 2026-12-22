@@ -6,22 +6,22 @@ vars:
   CONTAINERD_VERSION: v2.3.8 # update this when updating PKGS version tag in Makefile
   LINUX_FIRMWARE_VERSION: "20261124" # update this when updating PKGS version tag in Makefile
   DRBD_DRIVER_VERSION: 9.3.5 # update this when updating PKGS version tag in Makefile
-  PX_FUSE_DRIVER_VERSION: d87193e0eeaff563426c79de5dabdedfcbc98633 # update this when updating PKGS version tag in Makefile
+  PX_FUSE_DRIVER_VERSION: ade24402935aed444937be42becb9f032281cd70 # update this when updating PKGS version tag in Makefile
   ZFS_DRIVER_VERSION: 2.4.5 # update this when updating PKGS version tag in Makefile
   ZFS_TOOLS_SHA256: d67b9492c4457e0825fe9265e5a5fd4d7563b0d0a75ca91e5bcf9674f1d3dfec
   ZFS_TOOLS_SHA512: d21eb5e33d9cdba18a2d26d4e0ee885faa95ac2f55a6d550ee9ca9050a64ef841e1e6c2b0cdd42beccb629e4fb2dfbdfe4322261741c8837a2e77cde2569ad1b
   UTIL_LINUX_VERSION: 2.42.4 # update this when updating TOOLS in Makefile
   UTIL_LINUX_SHA256: fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec
   UTIL_LINUX_SHA512: 3aea9ebd835b353e0c73356f0e4543ba4c3ad448e4f50a386c35cfaac81cbf45425b1a6c7552ed5673580acf2b58f8af2792f5b3019ffe478edd77c7ebf444dc
-  ENA_VERSION: 2.17.4 # update this when updating PKGS version tag in Makefile
-  TENSTORRENT_VERSION: 2.12.0 # update this when updating PKGS version tag in Makefile
+  ENA_VERSION: 2.19.0 # update this when updating PKGS version tag in Makefile
+  TENSTORRENT_VERSION: 2.13.0 # update this when updating PKGS version tag in Makefile
   HAILORT_VERSION: 4.24.0 # update this when updating PKGS version tag in Makefile
   HAILORT_V5_VERSION: 5.5.0 # update this when updating PKGS version tag in Makefile
   NVIDIA_TEGRA_NVGPU_VERSION: 39.2.2 # update this when updating PKGS version tag in Makefile
   MELLANOX_MSFTFLINT_VERSION: 4.34.1-4 # update this when updating PKGS version tag in Makefile
   XDMA_VERSION: a918c51 # update this when updating PKGS version tag in Makefile
   GDRCOPY_VERSION: v2.7 # update this when updating PKGS version tag in Makefile
-  AWS_NEURON_VERSION: 2.32.6 # update this when updating PKGS version tag in Makefile
+  AWS_NEURON_VERSION: 2.32.27 # update this when updating PKGS version tag in Makefile
 
 
   # renovate: datasource=git-tags extractVersion=^libtiprc-(?<version>.*)$ depName=git://git.linux-nfs.org/projects/steved/libtirpc.git
@@ -37,9 +37,9 @@ vars:
   LINUX_DVB_FIRMWARE_SHA256: cef3ce537d213e020af794cecf9de207e2882c375ceda39102eb6fa2580bad8d
   LINUX_DVB_FIRMWARE_SHA512: 2372dba98083c76865f5f0f8101b1160888e03cdbe911dd08621e7b6f38e8a25ae5d56eefc21728bf65fd09ea613b53606df4021d3972b0bc9d2bd8b6cbe20a1
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=https://github.com/qemu/qemu.git
-  QEMU_VERSION: 11.1.4
-  QEMU_SHA256: 2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458
-  QEMU_SHA512: 40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b
+  QEMU_VERSION: 11.2.0
+  QEMU_SHA256: baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5
+  QEMU_SHA512: 81fba40ce491f8f1078a76214936af2e3973cc124264800a26e0dd0b6fb2321e8127fea3e1176dd7b3fdedb109deb06c315e696f711f9496bf9bd9135b574fd1
 
 labels:
   org.opencontainers.image.source: https://github.com/siderolabs/extensions
