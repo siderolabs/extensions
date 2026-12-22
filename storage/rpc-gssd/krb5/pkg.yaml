@@ -1,0 +1,50 @@
+name: krb5
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/openssl:{{ .BUILD_ARG_PKGS }}"
+steps:
+  - sources:
+      - url: https://kerberos.org/dist/krb5/{{ regexReplaceAll "\\.\\d+$" .KRB5_VERSION "" }}/krb5-{{ .KRB5_VERSION }}.tar.gz
+        destination: krb5.tar.gz
+        sha256: {{ .KRB5_SHA256 }}
+        sha512: {{ .KRB5_SHA512 }}
+    prepare:
+      - |
+        tar -xzf krb5.tar.gz --strip-components=1
+        cd src
+        ./configure \
+          --prefix=/usr/local \
+          --sysconfdir=/etc \
+          --localstatedir=/var/lib \
+          --enable-shared \
+          --disable-static \
+          --disable-rpath \
+          --disable-pkinit \
+          --with-crypto-impl=openssl \
+          --without-keyutils \
+          --without-ldap \
+          --without-tcl \
+          --without-libedit \
+          --without-lmdb \
+          --without-system-verto
+    build:
+      - |
+        cd src
+        make -j $(nproc)
+    install:
+      - |
+        cd src
+        make DESTDIR=/rootfs install
+        rm -rf /rootfs/usr/local/share /rootfs/usr/local/sbin /rootfs/usr/local/var /rootfs/var /rootfs/etc
+    sbom:
+      outputPath: /rootfs/usr/local/share/spdx/krb5.spdx.json
+      version: {{ .KRB5_VERSION }}
+      cpes:
+        - cpe:2.3:a:mit:kerberos_5:{{ .KRB5_VERSION }}:*:*:*:*:*:*:*
+      licenses:
+        - MIT
+finalize:
+  - from: /rootfs
+    to: /rootfs
