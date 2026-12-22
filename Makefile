@@ -156,6 +156,7 @@ TARGETS += stargz-snapshotter
 TARGETS += tailscale
 TARGETS += tenstorrent
 TARGETS += thunderbolt
+TARGETS += tlshd
 TARGETS += trident-iscsi-tools
 TARGETS += uhid
 TARGETS += uinput

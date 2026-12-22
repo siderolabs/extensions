@@ -1,0 +1,21 @@
+name: tlshd
+depends:
+  - configuration: true
+  - network:
+      - addresses
+container:
+  entrypoint: /usr/sbin/tlshd
+  args:
+    - --stderr
+  security:
+    maskedPaths: []
+    readonlyPaths: []
+  mounts:
+    # host CA bundle, can be used as x509.truststore
+    - source: /etc/ssl/certs
+      destination: /etc/ssl/certs
+      type: bind
+      options:
+        - rbind
+        - ro
+restart: always

@@ -1,0 +1,8 @@
+VERSION: v1.5.0
+
+# renovate: datasource=github-releases extractVersion=^ktls-utils-(?<version>.*)$ depName=oracle/ktls-utils
+KTLS_UTILS_VERSION: 1.5.0
+KTLS_UTILS_SHA256: 5ad3efcc0f50d147adc9583df1a2c1790eddfe29a9c6e6f0b82d71a5c3490739
+KTLS_UTILS_SHA512: 7023be6b9557e85c8017ec5a28500b484c3fe70b1487900cb9066f339f4a3c5e52d354776951ae310843048db2fd60c1704ac70664bed752947aca957c1ec134
+
+TIER: "extra"

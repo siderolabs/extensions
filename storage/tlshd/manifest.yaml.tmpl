@@ -1,0 +1,14 @@
+version: v1alpha1
+metadata:
+  name: tlshd
+  version: "{{ .VERSION }}"
+  author: Sidero Labs
+  description: |
+    [{{ .TIER }}] This system extension provides tlshd from ktls-utils, the user-space TLS
+    handshake agent for in-kernel TLS consumers such as NFS over TLS (xprtsec=tls, xprtsec=mtls).
+
+    Requires the tls kernel module to be listed in machine.kernel.modules.
+    The service starts once /etc/tlshd/config is supplied with an ExtensionServiceConfig.
+  compatibility:
+    talos:
+      version: ">= v1.14.0"
