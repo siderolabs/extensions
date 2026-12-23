@@ -121,7 +121,7 @@ spec:
       - name: EXTENSIONS_IMAGE_REF
         defaultValue: $(REGISTRY_AND_USERNAME)/extensions:$(TAG)
       - name: PKGS
-        defaultValue: v1.16.0-alpha.0-10-g3108c0a
+        defaultValue: v1.16.0-alpha.0-11-gf93abbd
       - name: PKGS_PREFIX
         defaultValue: ghcr.io/siderolabs
       - name: TOOLS
