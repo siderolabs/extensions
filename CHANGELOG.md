@@ -1,3 +1,117 @@
+## [Talos System Extensions 1.16.0-alpha.0](https://github.com/siderolabs/extensions/releases/tag/v1.16.0-alpha.0) (2026-12-24)
+
+Welcome to the v1.16.0-alpha.0 release of Talos System Extensions!  
+*This is a pre-release of Talos System Extensions*
+
+See [Talos Linux documentation](https://docs.siderolabs.com/talos/v1.14/build-and-extend-talos/custom-images-and-development/system-extensions) for information on using system extensions.
+
+Please try out the release binaries and report any issues at
+https://github.com/siderolabs/extensions/issues.
+
+### Component Updates
+
+amazon-ena: 2.19.0
+aws-neuron: 2.32.27
+acr-credential-provider: 1.37.6
+ceph: 21.3.0
+cloud-provider-aws: v1.37.5
+cloudflared: 2026.12.0
+crun: 1.31
+ctr: 2.3.9
+drbd: 9.3.5
+ecr-credential-provider: 1.37.1
+fuse: 3.18.3
+gvisor: 20261207.1
+hailort v5: 5.5.0
+harbor-credential-provider: 0.2.0
+hyperv-guest-agent: 7.3
+Intel u-code: 20261110
+kata-containers: 4.4.0
+libvirt: 12.10.0
+libxml2: 2.15.4
+Linux firmware: 20261124
+metal-agent: 0.1.7
+nebula: 1.12.0
+netbird: 0.85.0
+newt: 1.22.1
+NVIDIA gdrdrv: 2.7
+NVIDIA LTS: 620.70.10
+NVIDIA Production: 595.112.13
+NVIDIA New Feature: 615.71.10
+Open-iSCSI: 2.1.13
+px-fuse: ade24402935aed444937be42becb9f032281cd70
+qemu: 11.1.4
+qemu-guest-agent: 11.2.0
+spin: 0.28.0
+stargz-snapshotter: 0.19.1
+tailscale: 1.106.4
+tenstorrent: 2.13.0
+youki: 0.8.0
+xdma-driver: a918c51
+zfs: 2.4.5
+
+
+### Contributors
+
+* Andrey Smirnov
+* Kendall Tauser
+* Joni Virtanen
+* Noel Georgi
+* Rijul Gupta
+
+### Changes
+<details><summary>11 commits</summary>
+<p>
+
+* [`0b5da7d`](https://github.com/siderolabs/extensions/commit/0b5da7df5320f10fe79e5c3a8928b1c5e464ed20) chore: update pixman mirror
+* [`302794d`](https://github.com/siderolabs/extensions/commit/302794d875689d8be9f825b3e263120345918397) feat: update ctr to 2.3.9
+* [`7b98544`](https://github.com/siderolabs/extensions/commit/7b985449d175bd2d70a02a3f7d38a71e1ab9345a) feat: bump dependencies
+* [`28d569a`](https://github.com/siderolabs/extensions/commit/28d569a9ab3b7c1a33f5623f811a323611bd3074) feat: sync pkgs/tools
+* [`c711d46`](https://github.com/siderolabs/extensions/commit/c711d466d31931df4a87c63e4ed0a65954ac8d99) feat: add in aws-neuron kernel module
+* [`5be7e6a`](https://github.com/siderolabs/extensions/commit/5be7e6a09a351ec237d4612b6961f5af78c2bce8) fix: make fabric manager 2.0 libraries loadable in the container
+* [`51ddf94`](https://github.com/siderolabs/extensions/commit/51ddf941d4dd389004be9bec2cdd16d6c8a82c80) test: verify shared library resolution in fabric manager containers
+* [`a823274`](https://github.com/siderolabs/extensions/commit/a82327402eea2abb321d0dc0ac4a061d74b9e7bc) chore: move util-linux-tools, nfs-utils and multipath-tools to core
+* [`9a76368`](https://github.com/siderolabs/extensions/commit/9a763683882abca66818d6c5e4ddfbc4aa5da39b) fix(netbird): include iptables tooling in service rootfs
+* [`8a4137d`](https://github.com/siderolabs/extensions/commit/8a4137d35ecbe3003701aae69374b091a3e985d6) chore: sync pkgs
+* [`a2141d5`](https://github.com/siderolabs/extensions/commit/a2141d52c71c7f96c74c00ead356d09a7e284230) chore: don't ship kernel module index files in module extensions
+</p>
+</details>
+
+### Changes from siderolabs/pkgs
+<details><summary>13 commits</summary>
+<p>
+
+* [`f93abbd`](https://github.com/siderolabs/pkgs/commit/f93abbd0b040de1921fdbe209f29f9724371f9d0) feat: update containerd to 2.3.9
+* [`3108c0a`](https://github.com/siderolabs/pkgs/commit/3108c0a53ed2739ff738aa496c72fca766de0c32) feat: update backportable dependencies
+* [`75e10bf`](https://github.com/siderolabs/pkgs/commit/75e10bf8447b3839fcfde7e607c2df113eda8b72) feat: update non-backportable deps
+* [`0d0a8da`](https://github.com/siderolabs/pkgs/commit/0d0a8daa78062eb35bedeaa032d038ea3e87814b) feat: update Linux to 7.3.10
+* [`109fa05`](https://github.com/siderolabs/pkgs/commit/109fa05f985fd51e3f05e71df738d661d65d6a2a) feat: update runc to 1.6.1
+* [`ac9caf3`](https://github.com/siderolabs/pkgs/commit/ac9caf3c055ec29f729f9fcb325475ba2056c770) feat: enable I2C char dev
+* [`9f2171d`](https://github.com/siderolabs/pkgs/commit/9f2171db8ad713271e01e39645139cb13e343a8b) chore: update tools-rust
+* [`d30add7`](https://github.com/siderolabs/pkgs/commit/d30add716cd3d63eae8dbda44c4b6f417447e7d6) fix: use a different mirror for xfsprogs
+* [`e4ba7bd`](https://github.com/siderolabs/pkgs/commit/e4ba7bd30887d7867d4ef36a194ee0c22df2d6eb) fix: build runc with libpathrs on arm64
+* [`f62f40e`](https://github.com/siderolabs/pkgs/commit/f62f40e7aa9def07f43bc5204ee8de1fcc032816) feat: update Linux to 7.3.9
+* [`31e7d89`](https://github.com/siderolabs/pkgs/commit/31e7d896f0912533e9fa3de24bb07b6e4accdd9b) feat: enable asus-wmi and int340x thermal drivers
+* [`e6b763c`](https://github.com/siderolabs/pkgs/commit/e6b763ceb65709e0e1be1b980a11e244613b99c0) fix: drop a copy of modules database from third-party modules
+* [`995bf7c`](https://github.com/siderolabs/pkgs/commit/995bf7c72a3a360c9ac9f1b3d6177724a1c3237a) feat: add aws-neuron-driver module
+</p>
+</details>
+
+### Changes from siderolabs/tools
+<details><summary>1 commit</summary>
+<p>
+
+* [`1f3eb37`](https://github.com/siderolabs/tools/commit/1f3eb37aa8433fc79232ab54d036c21f8081b26e) feat: bump dependencies
+</p>
+</details>
+
+### Dependency Changes
+
+* **github.com/siderolabs/pkgs**   v1.15.0-11-g5d965ca -> v1.16.0-alpha.0-11-gf93abbd
+* **github.com/siderolabs/tools**  v1.15.0 -> v1.16.0-alpha.0
+
+Previous release can be found at [v1.15.0](https://github.com/siderolabs/extensions/releases/tag/v1.15.0)
+
 ## [Talos System Extensions 1.15.0-beta.1](https://github.com/siderolabs/extensions/releases/tag/v1.15.0-beta.1) (2026-11-26)
 
 Welcome to the v1.15.0-beta.1 release of Talos System Extensions!  
