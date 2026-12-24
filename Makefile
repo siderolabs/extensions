@@ -151,6 +151,7 @@ TARGETS += qlogic-firmware
 TARGETS += realtek-firmware
 TARGETS += revpi-firmware
 TARGETS += rockchip-rknn
+TARGETS += rpc-gssd
 TARGETS += spin
 TARGETS += stargz-snapshotter
 TARGETS += tailscale

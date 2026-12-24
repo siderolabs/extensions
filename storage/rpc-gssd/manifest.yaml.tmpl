@@ -1,0 +1,14 @@
+version: v1alpha1
+metadata:
+  name: rpc-gssd
+  version: "{{ .VERSION }}"
+  author: Sidero Labs
+  description: |
+    [{{ .TIER }}] This system extension provides rpc.gssd from nfs-utils with MIT Kerberos,
+    for NFS mounts with sec=krb5, krb5i or krb5p.
+
+    The service starts once /etc/krb5.conf and /etc/krb5.keytab.b64 are supplied with an
+    ExtensionServiceConfig.
+  compatibility:
+    talos:
+      version: ">= v1.14.0"

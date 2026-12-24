@@ -1,0 +1,124 @@
+name: rpc-gssd
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  # build root
+  - stage: krb5
+    from: /rootfs
+    to: /
+  - stage: libtirpc-gss
+    from: /rootfs
+    to: /
+  # sys/queue.h, which musl does not have
+  - stage: libtirpc
+    from: /rootfs/usr/local/include/sys
+    to: /usr/local/include/sys
+  - stage: rpcsvc-proto
+    from: /rootfs
+  - stage: libevent
+    from: /rootfs
+  # configure requires it, even with nfsdcld disabled
+  - stage: sqlite
+    from: /rootfs
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/openssl:{{ .BUILD_ARG_PKGS }}"
+  # runtime root of the rpc-gssd container
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/fhs:{{ .BUILD_ARG_PKGS }}"
+    from: /
+    to: /rootfs/usr/local/lib/containers/rpc-gssd
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/musl:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/openssl:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib
+  - stage: krb5
+    from: /rootfs/usr/local/lib
+    to: /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib
+  - stage: krb5
+    from: /rootfs/usr/local/share/spdx
+    to: /rootfs/usr/local/share/spdx
+  - stage: libtirpc-gss
+    from: /rootfs/usr/local/lib
+    to: /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib
+  - stage: libevent
+    from: /rootfs/usr/local/lib
+    to: /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib
+  - stage: nfs-etc
+    from: /rootfs
+    to: /rootfs/usr/local/lib/containers/rpc-gssd
+steps:
+  - sources:
+      - url: https://www.kernel.org/pub/linux/utils/nfs-utils/{{ .NFS_UTILS_VERSION }}/nfs-utils-{{ .NFS_UTILS_VERSION }}.tar.xz
+        destination: nfs-utils.tar.xz
+        sha256: {{ .NFS_UTILS_SHA256 }}
+        sha512: {{ .NFS_UTILS_SHA512 }}
+    prepare:
+      - |
+        tar -xJf nfs-utils.tar.xz --strip-components=1
+    build:
+      - |
+        export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig
+        export CFLAGS="${CFLAGS} -I/usr/local/include"
+        export LDFLAGS="${LDFLAGS} -L/usr/local/lib"
+        export PATH=/usr/local/bin:${PATH}
+        ./configure \
+          --prefix=/usr/local/lib/containers/rpc-gssd/usr \
+          --sbindir=/usr/local/lib/containers/rpc-gssd/usr/sbin \
+          --sysconfdir=/etc \
+          --enable-gss \
+          --disable-svcgss \
+          --disable-nfsv41 \
+          --disable-uuid \
+          --disable-nfsdcld \
+          --disable-nfsdcltrack \
+          --disable-nfsdctl \
+          --disable-nfsrahead \
+          --disable-junction \
+          --disable-nfsv4server \
+          --disable-ldap \
+          --disable-gums \
+          --disable-kprefix \
+          --without-tcp-wrappers \
+          --with-krb5=/usr/local \
+          --with-rpcgen=/usr/local/bin/rpcgen \
+          --with-statedir=/var/lib/nfs
+        make -C support -j $(nproc)
+        # musl pthread_t is a pointer; gssd debug logs print it with %lx
+        make -C utils/gssd -j $(nproc) gssd CFLAGS="${CFLAGS} -Wno-error=format"
+      - |
+        cd /pkg/launcher
+
+        go test ./...
+        CGO_ENABLED=0 go build -ldflags "-s -w" -trimpath -o /tmp/rpc-gssd-launcher .
+    install:
+      - |
+        mkdir -p /rootfs/usr/local/lib/containers/rpc-gssd/usr/sbin /rootfs/usr/local/etc/containers
+
+        install -m 0755 utils/gssd/gssd /rootfs/usr/local/lib/containers/rpc-gssd/usr/sbin/rpc.gssd
+        install -m 0755 /tmp/rpc-gssd-launcher /rootfs/usr/local/lib/containers/rpc-gssd/usr/sbin/rpc-gssd-launcher
+        cp /pkg/rpc-gssd.yaml /rootfs/usr/local/etc/containers/rpc-gssd.yaml
+
+        # static libraries, build files and the KDC database plugins are not needed at runtime
+        rm -rf /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib/*.a /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib/*.la /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib/cmake /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib/pkgconfig /rootfs/usr/local/lib/containers/rpc-gssd/usr/lib/krb5/plugins/kdb
+    test:
+      - |
+        # fails if a shared library is missing, -h itself always exits with an error
+        (chroot /rootfs/usr/local/lib/containers/rpc-gssd /usr/sbin/rpc.gssd -h 2>&1 || true) | grep usage
+      - |
+        mkdir -p /extensions-validator-rootfs
+        cp -r /rootfs/ /extensions-validator-rootfs/rootfs
+        cp /pkg/manifest.yaml /extensions-validator-rootfs/manifest.yaml
+        /extensions-validator validate --rootfs=/extensions-validator-rootfs --pkg-name="${PKG_NAME}"
+    sbom:
+      outputPath: /rootfs/usr/local/share/spdx/nfs-utils-gssd.spdx.json
+      version: {{ .NFS_UTILS_VERSION }}
+      cpes:
+        - cpe:2.3:a:nfs:nfs-utils:{{ .NFS_UTILS_VERSION }}:*:*:*:*:*:*:*
+      licenses:
+        - GPL-2.0
+finalize:
+  - from: /rootfs
+    to: /rootfs
+  - from: /pkg/manifest.yaml
+    to: /

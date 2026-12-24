@@ -1,0 +1,40 @@
+# rpc.gssd needs libtirpc with GSSAPI, the shared libtirpc package is built without it.
+name: libtirpc-gss
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  - stage: krb5
+    from: /rootfs
+    to: /
+  # sys/queue.h, which musl does not have
+  - stage: libtirpc
+    from: /rootfs/usr/local/include/sys
+    to: /usr/local/include/sys
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/openssl:{{ .BUILD_ARG_PKGS }}"
+steps:
+  - sources:
+      - url: https://archive.ubuntu.com/ubuntu/pool/main/libt/libtirpc/libtirpc_{{ .LIBTIRPC_VERSION | replace "-" "." }}+ds.orig.tar.gz
+        destination: libtirpc.tar.gz
+        sha256: {{ .LIBTIRPC_SHA256 }}
+        sha512: {{ .LIBTIRPC_SHA512 }}
+    prepare:
+      - |
+        tar -xf libtirpc.tar.gz --strip-components=1
+        patch -p1 < /pkg/patches/gcc15.patch
+        export CFLAGS="${CFLAGS} -I/usr/local/include"
+        export PATH=/usr/local/bin:${PATH}
+        ./configure \
+          --prefix=/usr/local \
+          --enable-gssapi \
+          --enable-rpcdb
+    build:
+      - |
+        make -j $(nproc)
+    install:
+      - |
+        make install DESTDIR=/rootfs
+        rm -rf /rootfs/usr/local/share/man
+finalize:
+  - from: /rootfs
+    to: /rootfs

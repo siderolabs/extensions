@@ -1,0 +1,5 @@
+INTERNAL_PACKAGE: true
+# renovate: datasource=git-tags extractVersion=^krb5-(?<version>\d+\.\d+(\.\d+)?)-final$ depName=https://github.com/krb5/krb5.git
+KRB5_VERSION: 1.22.5
+KRB5_SHA256: b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d
+KRB5_SHA512: dd49c36e06e1df8cfc1ddc81f37c46488c26370cffc8e0468d40736da8a87bc464449826233d53acd8f5c7c7d72d2541235f2d888f17a7dbd92ac362397c7691

@@ -1,0 +1,35 @@
+name: rpc-gssd
+depends:
+  - configuration: true
+  - network:
+      - addresses
+      - connectivity
+      - hostname
+      - etcfiles
+container:
+  entrypoint: /usr/sbin/rpc-gssd-launcher
+  security:
+    maskedPaths: []
+    readonlyPaths: []
+  mounts:
+    # decoded keytab, credential cache and rpc_pipefs
+    - source: /run/rpc-gssd
+      destination: /run/rpc-gssd
+      type: bind
+      options:
+        - rbind
+        - rw
+    # to look up the KDC and the NFS servers
+    - source: /etc/resolv.conf
+      destination: /etc/resolv.conf
+      type: bind
+      options:
+        - bind
+        - ro
+    - source: /etc/hosts
+      destination: /etc/hosts
+      type: bind
+      options:
+        - bind
+        - ro
+restart: always

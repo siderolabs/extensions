@@ -82,6 +82,7 @@ spec:
     - realtek-firmware
     - revpi-firmware
     - rockchip-rknn
+    - rpc-gssd
     - spin
     - stargz-snapshotter
     - tailscale
