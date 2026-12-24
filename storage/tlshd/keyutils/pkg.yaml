@@ -1,0 +1,31 @@
+name: keyutils
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+steps:
+  - sources:
+      - url: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-{{ .KEYUTILS_VERSION }}.tar.gz
+        destination: keyutils.tar.gz
+        sha256: {{ .KEYUTILS_SHA256 }}
+        sha512: {{ .KEYUTILS_SHA512 }}
+    prepare:
+      - |
+        tar -xzf keyutils.tar.gz --strip-components=1
+    build:
+      - |
+        make -j $(nproc) NO_ARLIB=1 LIBDIR=/usr/local/lib USRLIBDIR=/usr/local/lib INCLUDEDIR=/usr/local/include libkeyutils.so
+    install:
+      - |
+        make DESTDIR=/rootfs NO_ARLIB=1 LIBDIR=/usr/local/lib USRLIBDIR=/usr/local/lib INCLUDEDIR=/usr/local/include install
+
+        # only the library and its header are needed
+        rm -rf /rootfs/etc /rootfs/bin /rootfs/sbin /rootfs/usr/share
+    sbom:
+      outputPath: /rootfs/usr/local/share/spdx/keyutils.spdx.json
+      version: {{ .KEYUTILS_VERSION }}
+      licenses:
+        - LGPL-2.1-or-later
+finalize:
+  - from: /rootfs
+    to: /rootfs

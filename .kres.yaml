@@ -87,6 +87,7 @@ spec:
     - tailscale
     - tenstorrent
     - thunderbolt
+    - tlshd
     - trident-iscsi-tools
     - uhid
     - uinput

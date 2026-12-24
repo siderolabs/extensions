@@ -1,0 +1,5 @@
+INTERNAL_PACKAGE: true
+# renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
+KEYUTILS_VERSION: 1.6.3
+KEYUTILS_SHA256: a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4
+KEYUTILS_SHA512: f65965b8566037078b8eeffa66c6fdbe121c8c2bea7fa5bce04cf7ba5ccc50d5b48e51f4a67ca91e4d5d9a12469e7e3eb3036c920ab25e3feba6e93b4c149cf9

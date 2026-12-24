@@ -1,0 +1,100 @@
+name: tlshd
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  # build-time headers and libraries
+  - stage: keyutils
+    from: /rootfs
+    to: /
+  - stage: libnl
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/gnutls:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/glib:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/nettle:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/gmp:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libtasn1:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libunistring:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/pcre2:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libffi:{{ .BUILD_ARG_PKGS }}"
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/zlib:{{ .BUILD_ARG_PKGS }}"
+  # runtime root of the tlshd container
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/fhs:{{ .BUILD_ARG_PKGS }}"
+    from: /
+    to: /rootfs/usr/local/lib/containers/tlshd
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/musl:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/gnutls:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/glib:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/nettle:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/gmp:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libtasn1:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libunistring:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/pcre2:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/libffi:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/zlib:{{ .BUILD_ARG_PKGS }}"
+    from: /usr/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - stage: keyutils
+    from: /rootfs/usr/local/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+  - stage: libnl
+    from: /usr/local/lib
+    to: /rootfs/usr/local/lib/containers/tlshd/usr/lib
+steps:
+  - sources:
+      - url: https://github.com/oracle/ktls-utils/releases/download/ktls-utils-{{ .KTLS_UTILS_VERSION }}/ktls-utils-{{ .KTLS_UTILS_VERSION }}.tar.gz
+        destination: ktls-utils.tar.gz
+        sha256: {{ .KTLS_UTILS_SHA256 }}
+        sha512: {{ .KTLS_UTILS_SHA512 }}
+    prepare:
+      - |
+        tar -xzf ktls-utils.tar.gz --strip-components=1
+        export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig
+        ./configure --prefix=/usr/local/lib/containers/tlshd/usr --sysconfdir=/etc --with-systemd=no
+    build:
+      - |
+        make -j $(nproc)
+    install:
+      - |
+        make DESTDIR=/rootfs install
+        rm -rf /rootfs/usr/local/lib/containers/tlshd/usr/share /rootfs/etc
+        # pkgconfig files and static libraries are not needed at runtime
+        rm -rf /rootfs/usr/local/lib/containers/tlshd/usr/lib/pkgconfig /rootfs/usr/local/lib/containers/tlshd/usr/lib/*.a
+        mkdir -p /rootfs/usr/local/lib/containers/tlshd/etc/tlshd
+        mkdir -p /rootfs/usr/local/etc/containers
+        cp /pkg/tlshd.yaml /rootfs/usr/local/etc/containers/tlshd.yaml
+    test:
+      - |
+        chroot /rootfs/usr/local/lib/containers/tlshd /usr/sbin/tlshd --version
+      - |
+        mkdir -p /extensions-validator-rootfs
+        cp -r /rootfs/ /extensions-validator-rootfs/rootfs
+        cp /pkg/manifest.yaml /extensions-validator-rootfs/manifest.yaml
+        /extensions-validator validate --rootfs=/extensions-validator-rootfs --pkg-name="${PKG_NAME}"
+    sbom:
+      outputPath: /rootfs/usr/local/share/spdx/ktls-utils.spdx.json
+      version: {{ .KTLS_UTILS_VERSION }}
+      licenses:
+        - GPL-2.0-only
+finalize:
+  - from: /rootfs
+    to: /rootfs
+  - from: /pkg/manifest.yaml
+    to: /
