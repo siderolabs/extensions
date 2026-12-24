@@ -1,0 +1,138 @@
+name: urunc
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+steps:
+  - sources:
+      - url: https://github.com/urunc-dev/urunc/archive/refs/tags/v{{ .URUNC_VERSION }}.tar.gz
+        destination: urunc-source.tar.gz
+        sha256: {{ .URUNC_SOURCE_SHA256 }}
+        sha512: {{ .URUNC_SOURCE_SHA512 }}
+      # {{ if eq .ARCH "aarch64" }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/firecracker-arm64
+        destination: firecracker
+        sha256: {{ .URUNC_FIRECRACKER_ARM64_SHA256 }}
+        sha512: {{ .URUNC_FIRECRACKER_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/cloud-hypervisor-arm64
+        destination: cloud-hypervisor
+        sha256: {{ .URUNC_CLOUD_HYPERVISOR_ARM64_SHA256 }}
+        sha512: {{ .URUNC_CLOUD_HYPERVISOR_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/hluk-arm64
+        destination: hluk
+        sha256: {{ .URUNC_HLUK_ARM64_SHA256 }}
+        sha512: {{ .URUNC_HLUK_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-hvt-arm64
+        destination: solo5-hvt
+        sha256: {{ .URUNC_SOLO5_HVT_ARM64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_HVT_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-spt-arm64
+        destination: solo5-spt
+        sha256: {{ .URUNC_SOLO5_SPT_ARM64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_SPT_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/virtiofsd-arm64
+        destination: virtiofsd
+        sha256: {{ .URUNC_VIRTIOFSD_ARM64_SHA256 }}
+        sha512: {{ .URUNC_VIRTIOFSD_ARM64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/qemu-arm64.tar.gz
+        destination: qemu.tar.gz
+        sha256: {{ .URUNC_QEMU_ARM64_SHA256 }}
+        sha512: {{ .URUNC_QEMU_ARM64_SHA512 }}
+      # {{ else }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/firecracker-amd64
+        destination: firecracker
+        sha256: {{ .URUNC_FIRECRACKER_AMD64_SHA256 }}
+        sha512: {{ .URUNC_FIRECRACKER_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/cloud-hypervisor-amd64
+        destination: cloud-hypervisor
+        sha256: {{ .URUNC_CLOUD_HYPERVISOR_AMD64_SHA256 }}
+        sha512: {{ .URUNC_CLOUD_HYPERVISOR_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/hluk-amd64
+        destination: hluk
+        sha256: {{ .URUNC_HLUK_AMD64_SHA256 }}
+        sha512: {{ .URUNC_HLUK_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-hvt-amd64
+        destination: solo5-hvt
+        sha256: {{ .URUNC_SOLO5_HVT_AMD64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_HVT_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/solo5-spt-amd64
+        destination: solo5-spt
+        sha256: {{ .URUNC_SOLO5_SPT_AMD64_SHA256 }}
+        sha512: {{ .URUNC_SOLO5_SPT_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/virtiofsd-amd64
+        destination: virtiofsd
+        sha256: {{ .URUNC_VIRTIOFSD_AMD64_SHA256 }}
+        sha512: {{ .URUNC_VIRTIOFSD_AMD64_SHA512 }}
+      - url: https://github.com/urunc-dev/monitors-build/releases/download/{{ .URUNC_MONITORS_VERSION }}/qemu-amd64.tar.gz
+        destination: qemu.tar.gz
+        sha256: {{ .URUNC_QEMU_AMD64_SHA256 }}
+        sha512: {{ .URUNC_QEMU_AMD64_SHA512 }}
+    # {{ end }}
+    env:
+      GOPATH: /tmp/go
+    cachePaths:
+      - /.cache/go-build
+      - /tmp/go/pkg
+  - network: default
+    prepare:
+      - |
+        mkdir -p ${GOPATH}/src/github.com/urunc-dev/urunc
+        tar -xzf urunc-source.tar.gz --strip-components=1 -C ${GOPATH}/src/github.com/urunc-dev/urunc
+      - |
+        cd ${GOPATH}/src/github.com/urunc-dev/urunc
+        make prepare VERSION="{{ .URUNC_VERSION }}"
+  - network: none
+    build:
+      - |
+        case "{{ .ARCH }}" in
+          x86_64) go_arch=amd64 ;;
+          aarch64) go_arch=arm64 ;;
+          *) echo "unsupported architecture: {{ .ARCH }}" >&2; exit 1 ;;
+        esac
+        make -C ${GOPATH}/src/github.com/urunc-dev/urunc static ARCH="${go_arch}" VERSION="{{ .URUNC_VERSION }}"
+    install:
+      - |
+        mkdir -p /rootfs/usr/local/bin
+        cp -av ${GOPATH}/src/github.com/urunc-dev/urunc/dist/urunc_static_* /rootfs/usr/local/bin/urunc
+        cp -av ${GOPATH}/src/github.com/urunc-dev/urunc/dist/containerd-shim-urunc-v2_static_* /rootfs/usr/local/bin/containerd-shim-urunc-v2
+        chmod +x /rootfs/usr/local/bin/urunc /rootfs/usr/local/bin/containerd-shim-urunc-v2
+
+      - |
+        mkdir -p /tmp/urunc-qemu /rootfs/usr/local/bin /rootfs/usr/local/share
+        tar -xzf qemu.tar.gz -C /tmp/urunc-qemu
+
+        cp -av firecracker cloud-hypervisor hluk solo5-hvt solo5-spt virtiofsd /rootfs/usr/local/bin/
+        cp -av /tmp/urunc-qemu/urunc/share/qemu/qemu /rootfs/usr/local/share/qemu
+
+        qemu_binary="$(basename /tmp/urunc-qemu/urunc/bin/qemu-system-*)"
+        cp -av "/tmp/urunc-qemu/urunc/bin/${qemu_binary}" "/rootfs/usr/local/bin/${qemu_binary}"
+
+        chmod +x /rootfs/usr/local/bin/firecracker \
+          /rootfs/usr/local/bin/cloud-hypervisor \
+          /rootfs/usr/local/bin/hluk \
+          /rootfs/usr/local/bin/solo5-hvt \
+          /rootfs/usr/local/bin/solo5-spt \
+          /rootfs/usr/local/bin/qemu-system-* \
+          /rootfs/usr/local/bin/virtiofsd
+
+      - |
+        mkdir -p /rootfs/etc/cri/conf.d
+        cp /pkg/10-urunc.part /rootfs/etc/cri/conf.d/10-urunc.part
+    test:
+      - |
+        mkdir -p /extensions-validator-rootfs
+        cp -r /rootfs/ /extensions-validator-rootfs/rootfs
+        cp /pkg/manifest.yaml /extensions-validator-rootfs/manifest.yaml
+        /extensions-validator validate --rootfs=/extensions-validator-rootfs --pkg-name="${PKG_NAME}"
+    sbom:
+      outputPath: /rootfs/usr/local/share/spdx/urunc.spdx.json
+      version: {{ .URUNC_VERSION }}
+      licenses:
+        - Apache-2.0
+        - GPL-2.0
+        - ISC
+finalize:
+  - from: /rootfs
+    to: /rootfs
+  - from: /pkg/manifest.yaml
+    to: /
