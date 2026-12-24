@@ -23,8 +23,9 @@ const (
 	identityPath    = "/var/lib/zerotier-one/identity.secret"
 	planetPath      = "/var/lib/zerotier-one/planet"
 	identityPubPath = "/var/lib/zerotier-one/identity.public"
-	zerotierBinPath = "/usr/local/bin/zerotier-one"
 )
+
+var zerotierBinPath = "/usr/local/bin/zerotier-one"
 
 func main() {
 	log.Printf("zerotier-wrapper: initializing...")
@@ -123,9 +124,11 @@ func ensureIdentity() (string, error) {
 	return "generated", nil
 }
 
-// validateIdentity runs "zerotier-one -i validate <identity>" to ensure the identity is valid.
+// validateIdentity runs "zerotier-one -i validate" to ensure the identity is valid.
 func validateIdentity(identity string) error {
-	cmd := exec.Command(zerotierBinPath, "-i", "validate", identity)
+	// zerotier-one prints its argument, so pass the identity on stdin to keep the private key out of the logs.
+	cmd := exec.Command(zerotierBinPath, "-i", "validate", "/dev/stdin")
+	cmd.Stdin = strings.NewReader(identity)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
