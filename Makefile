@@ -77,6 +77,7 @@ TARGETS += aws-neuron
 TARGETS += amd-npu
 TARGETS += amdgpu
 TARGETS += amd-ucode
+TARGETS += amneziawg
 TARGETS += binfmt-misc
 TARGETS += bird2
 TARGETS += bnx2-bnx2x
