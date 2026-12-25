@@ -3,6 +3,7 @@ depends:
   - service: udevd
   - service: cri
   - path: /dev/zfs
+  - path: /system/run/machined/machine.sock
 container:
   entrypoint: /zfs-service
   mounts:
@@ -28,6 +29,12 @@ container:
         - ro
     - source: /usr/local/sbin
       destination: /usr/local/sbin
+      type: bind
+      options:
+        - bind
+        - ro
+    - source: /system/run/machined/machine.sock
+      destination: /system/run/machined/machine.sock
       type: bind
       options:
         - bind

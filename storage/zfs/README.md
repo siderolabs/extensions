@@ -141,3 +141,16 @@ chroot /host zfs set context=none fscontext=none defcontext=none rootcontext=non
 # Review the settings to make sure they were changed correctly
 chroot /host zfs get all
 ```
+
+## Disks that show up after boot
+
+Pools on disks that show up later, for example encrypted volumes that are unlocked late, are imported as well:
+
+- The import runs about 5 seconds after the last new disk was found, and mounts the datasets.
+  Pods may already be running then. Files they wrote below the mountpoint before are hidden by the mount,
+  so workloads have to wait for it.
+- Unlike at boot, `-f` is not used, so a pool that is in use by another system is refused if that system has a hostid.
+  Talos doesn't set one, so a pool in use by another Talos node is not refused. An exported pool is always imported.
+  Don't attach disks with pools of VMs to the node as plain block devices.
+- Create pools with stable paths (`/dev/disk/by-id/...` or `/dev/mapper/...`). A late disk of a mirror or raidz
+  only comes back online if its path didn't change.
