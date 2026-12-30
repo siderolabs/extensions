@@ -43,6 +43,7 @@ If the field is marked as `Needs Maintainer`, it means that the package is curre
 | kata-containers                           | Fabiano Fidêncio   | [fidencio](https://github.com/fidencio)                                                  |
 | kata-containers-nvidia-gpu-snp            | Calin Stefan       | [calintkd](https://github.com/calintkd)                                                  |
 | kata-containers-snp                       | Calin Stefan       | [calintkd](https://github.com/calintkd)                                                  |
+| kms-tang                                  | Freddy Ayuso-Henson | [fayusohenson](https://github.com/fayusohenson)                                         |
 | lldpd                                     | Nokia (Niklas Wik) | [salkin](https://github.com/salkin)                                                      |
 | mdadm                                     | Serge Logvinov     | [sergelogvinov](https://github.com/sergelogvinov)                                        |
 | mei                                       | Nick Meyer         | [e3b0c442](https://github.com/e3b0c442)                                                  |
