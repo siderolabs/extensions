@@ -115,6 +115,7 @@ TARGETS += joydev
 TARGETS += kata-containers
 TARGETS += kata-containers-nvidia-gpu-snp
 TARGETS += kata-containers-snp
+TARGETS += kms-tang
 TARGETS += libvirtd
 TARGETS += lldpd
 TARGETS += mdadm

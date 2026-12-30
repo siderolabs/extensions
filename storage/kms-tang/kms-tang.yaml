@@ -1,0 +1,11 @@
+name: kms-tang
+depends:
+  - network:
+      - addresses
+      - etcfiles
+container:
+  entrypoint: /usr/local/bin/kms-tang
+  security:
+    writeableRootfs: false
+restart: always
+logToConsole: true

@@ -46,6 +46,7 @@ spec:
     - kata-containers
     - kata-containers-nvidia-gpu-snp
     - kata-containers-snp
+    - kms-tang
     - libvirtd
     - lldpd
     - mdadm
